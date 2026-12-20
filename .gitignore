@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+*.mov
+05_source/animation/heads/*.png
+05_source/animation/_audio.raw
