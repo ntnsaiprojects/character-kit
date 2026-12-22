@@ -136,6 +136,9 @@ def build(proj):
             items.append(it)
         for it in items:
             later = [o['s'] for o in items if o.get('slot') == it.get('slot') and o['s'] > it['s']]; it['e'] = min(later + [s['e']])
+            if 'hit' in it:                                                 # "hit": [clip second, "word"] lands that moment of the clip on the word
+                it['start'] = it['hit'][0] - (cue(s, it['hit'][1], 0) - it['s']) * it.get('speed', 1)
+                if it['start'] < 0: sys.exit(f'scene "{s["id"]}": the clip needs {-it["start"]:.1f}s more before its key moment. Start it later, or lower its speed')
             if 'src' in it: media(proj, it, it['e'] - it['s'])
             if it['s'] > s['s'] + .05: fx.append(['pop', it['s']])
             if it['type'] == 'prompt':

@@ -62,7 +62,7 @@ python3 scripts/media.py pexels "typing on laptop"
 
 - Do not use another creator's reel, or clips with a watermark. Show official clips briefly, talk about them, and credit them on screen with `credit`.
 - Keep downloaded footage out of public repositories.
-- Look at every clip before using it. Note the second where the good part starts.
+- Look at every clip before using it. Note the second where the good part starts, and the second of its key moment (the balloon bursts, the puzzle completes).
 - Prefer 1080p or larger. A 720p clip is fine in a card, but goes soft if you fill the whole screen with it.
 - When comparing two products, show the same moment of both. If footage is sped up, say so on screen.
 
@@ -172,7 +172,7 @@ See `example/reel.json` for a complete one. One scene per sentence or idea, usua
 
 | type | Fields |
 |---|---|
-| `video` | `src`, `start` (s), `speed`, `focus` [x, y] from 0 to 1 for what to keep in frame, `fit`: `cover` or `contain`, `credit` |
+| `video` | `src`, `start` (s), or `hit` [clip second, word] to land the key moment on a word, `speed`, `focus` [x, y] from 0 to 1 for what to keep in frame, `fit`: `cover` or `contain`, `credit` |
 | `image` | `src`, `zoom` [from, to], `focus`, `mark` + `mark_at` (highlighter), `credit` |
 | `page` | `src` from `media.py page`, `url` to show, `scroll` [from, to], `mark`, `mark_at` |
 | `stat` | `value` such as `"$4.50"` or `"92%"` (counts up), `label` |
@@ -182,7 +182,7 @@ See `example/reel.json` for a complete one. One scene per sentence or idea, usua
 | `prompt` | `text` typed into a chat box, `send_at` |
 | `cta` | `keyword`, `verb`, `sub` |
 
-**Look:** white rounded cards with a thin drawn frame, Bricolage Grotesque for text, Caveat Brush for the handwritten line, one accent colour, soft gradient backgrounds with ruler ticks at the edges. Something on screen changes at least every 2 to 3 seconds. Instagram's own buttons cover about 270 px at the top, 65 px at the sides and up to 670 px at the bottom; the layout already keeps the pictures and captions clear, so do not put anything important elsewhere.
+**Look:** white rounded cards with a thin drawn frame, Bricolage Grotesque for text, Caveat Brush for the handwritten line, one accent colour, soft gradient backgrounds with ruler ticks at the edges. Land the key moment of a clip on the word that names it, using `hit`. Something on screen changes at least every 2 to 3 seconds. Instagram's own buttons cover about 270 px at the top, 65 px at the sides and up to 670 px at the bottom; the layout already keeps the pictures and captions clear, so do not put anything important elsewhere.
 
 **Sound:** the engine adds quiet whooshes, pops, typing and clicks. For music, add `"music": "media/track.mp3"` with a track you have the rights to, and keep `music_volume` near 0.08. Trending audio is better added inside Instagram when posting.
 

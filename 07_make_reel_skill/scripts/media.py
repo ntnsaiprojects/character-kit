@@ -6,15 +6,18 @@ python3 media.py get FILE_URL PROJECT NAME --credit WHO --license TERMS --page U
 python3 media.py commons "query" [--video]                              Wikimedia Commons (free licences, no key)
 python3 media.py pexels "query" [--photo]                               Pexels stock (key: PEXELS_API_KEY, or added by the environment)
 """
-import argparse, html, json, os, re, subprocess, sys, urllib.error, urllib.parse, urllib.request
+import argparse, html, json, os, re, subprocess, sys, time, urllib.error, urllib.parse, urllib.request
 from common import SKILL
-UA = {'User-Agent': 'Mozilla/5.0 (compatible; reel-builder/1.0)'}
+UA = {'User-Agent': 'reel-builder/1.0'}
 
 
 def fetch(url, head=None):
-    try: return urllib.request.urlopen(urllib.request.Request(url, headers={**UA, **(head or {})}), timeout=120)
-    except urllib.error.HTTPError as e: sys.exit(f'{e.code} from {url}')
-    except OSError as e: sys.exit(f'could not reach {urllib.parse.urlsplit(url).netloc}: {e}. If this environment limits the network, ask for that host to be allowed.')
+    for wait in (10, 30, None):
+        try: return urllib.request.urlopen(urllib.request.Request(url, headers={**UA, **(head or {})}), timeout=120)
+        except urllib.error.HTTPError as e:
+            if e.code == 429 and wait: time.sleep(min(60, int(e.headers.get('Retry-After') or wait))); continue          # too many requests: wait, then try again
+            sys.exit(f'{e.code} from {url}' + (': the Pexels key is missing or wrong' if e.code == 401 and 'pexels' in url else ''))
+        except OSError as e: sys.exit(f'could not reach {urllib.parse.urlsplit(url).netloc}: {e}. If this environment limits the network, ask for that host to be allowed.')
 
 
 def note(proj, name, **k):
@@ -47,7 +50,7 @@ elif a.cmd == 'get':
 elif a.cmd == 'commons':
     q = urllib.parse.urlencode(dict(action='query', format='json', generator='search', gsrnamespace=6, gsrlimit=12, gsrsearch=a.query + (' filetype:video' if a.video else ' filetype:bitmap'), prop='imageinfo', iiprop='url|size|extmetadata'))
     for x in json.load(fetch('https://commons.wikimedia.org/w/api.php?' + q)).get('query', {}).get('pages', {}).values():
-        i = x['imageinfo'][0]; m = i['extmetadata']; g = lambda k: re.sub('<[^>]+>', '', m.get(k, {}).get('value', '')).strip()[:80]
+        i = x['imageinfo'][0]; m = i['extmetadata']; g = lambda k: ' '.join(re.sub('<[^>]+>', ' ', m.get(k, {}).get('value', '')).split())[:80]
         print(f"{x['title']} | {i['width']}x{i['height']} | {g('LicenseShortName')} | by {g('Artist')}\n   file {i['url']}\n   page {i['descriptionurl']}")
 else:
     q = urllib.parse.urlencode(dict(query=a.query, per_page=10, orientation='landscape')); d = json.load(fetch(f'https://api.pexels.com/{"v1" if a.photo else "videos"}/search?{q}', {'Authorization': os.environ.get('PEXELS_API_KEY', 'set-by-environment')}))
