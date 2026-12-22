@@ -6,8 +6,8 @@ const TH = {
   orange: { bg: 'linear-gradient(#fbd163 0%,#fdb244 50%,#fd9024 100%)', tick: '#b9721d', dia: '#fff', ln: '#17130c', tx: '#1a1610', hb: '#1d1812', ht: '#fff', sh: 'rgba(120,60,0,.32)' },
 };
 // ------- shared defs: character parts, recolouring filters
-$('defs').innerHTML = `<defs>${phDefs}<g id="torso">${TL.torso}</g><g id="idle">${TL.idle}</g><image id="collar" href="../../05_source/animation/collar.png" x="770" y="1280" width="460" height="390"/>` +
-  Object.entries(TL.heads).map(([k, p]) => `<image id="hd_${k}" href="${p}" x="560" y="330" width="890" height="1090"/>`).join('') +
+$('defs').innerHTML = `<defs>${phDefs}<g id="torso">${TL.torso}</g><g id="idle">${TL.idle}</g><image id="collar" decoding="sync" href="../../05_source/animation/collar.png" x="770" y="1280" width="460" height="390"/>` +
+  Object.entries(TL.heads).map(([k, p]) => `<image id="hd_${k}" decoding="sync" href="${p}" x="560" y="330" width="890" height="1090"/>`).join('') +
   `<filter id="glow" x="-.2" y="-.2" width="1.4" height="1.4"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>`;
 const T = $('hostsvg');
 T.innerHTML = `<defs><linearGradient id="wall" x2="1"><stop offset="0" stop-color="#c9cdd6"/><stop offset=".5" stop-color="#dfe2e8"/><stop offset="1" stop-color="#bcc1cb"/></linearGradient><radialGradient id="kn"><stop offset="0" stop-color="#71798a"/><stop offset=".6" stop-color="#8c94a5"/><stop offset="1" stop-color="#c9cdd6" stop-opacity="0"/></radialGradient>

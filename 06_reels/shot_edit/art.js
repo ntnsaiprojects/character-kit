@@ -22,7 +22,7 @@ const ph = (k, w, h, { z = 1, cx = .5, cy = .5 } = {}) => {        // cx, cy = t
 };
 // the same camera, as a transform for shapes traced in picture pixels
 const phT = (k, w, h, { z = 1, cx = .5, cy = .5 } = {}) => { const p = PH[k], s = Math.max(w / p.w, h / p.h) * z; return [cl(w / 2 - cx * p.w * s, w - p.w * s, 0), cl(h / 2 - cy * p.h * s, h - p.h * s, 0), s]; };
-const phDefs = Object.entries(PH).map(([k, p]) => `<image id="ph_${k}" href="photos/${p.f}" width="${p.w}" height="${p.h}"/>`).join('');
+const phDefs = Object.entries(PH).map(([k, p]) => `<image id="ph_${k}" decoding="sync" href="photos/${p.f}" width="${p.w}" height="${p.h}"/>`).join('');
 // slight handheld drift, so stills feel filmed
 const cam = (t, z0, z1, d, o = {}) => ({ z: lerp(z0, z1, eio(t / d)), cx: (o.cx ?? .5) + (o.dx || 0) * eio(t / d) + .004 * sin(t * 1.9), cy: (o.cy ?? .5) + (o.dy || 0) * eio(t / d) + .005 * sin(t * 1.4 + 1) });
 // where the subject sits in each picture (0..1), so crops keep it in view
