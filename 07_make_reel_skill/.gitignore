@@ -1,0 +1,7 @@
+.work/
+__pycache__/
+dist/
+look.jpg
+reel.mp4
+voice*
+media/

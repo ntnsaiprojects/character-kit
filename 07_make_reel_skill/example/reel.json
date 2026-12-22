@@ -1,0 +1,15 @@
+{
+  "title": "Example: how this skill works", "accent": "#0a86ff",
+  "voice": {"voice_id": "YOUR_VOICE_ID", "model": "eleven_v4", "stability": 0.5, "similarity_boost": 0.75, "tempo": 1.25},
+  "scenes": [
+    {"id": "hook", "theme": "light", "host": "small", "tone": "[intrigued]", "title": ["This Whole Video", "Is One Text File"],
+     "text": "This whole *video* | is one | *text file.*",
+     "show": [{"type": "prompt", "text": "Make a reel about today's biggest AI news", "send_at": "file"}]},
+    {"id": "steps", "theme": "dark", "tone": "[confident]", "text": "First, *research.* | Then five *hooks,* | a *script,* | and real *footage.*",
+     "show": [{"type": "list", "title": "Before any editing", "numbered": true, "items": ["Research", "5 hooks", "Script", "Real footage"], "cues": ["research", "hooks", "script", "footage"]}]},
+    {"id": "format", "theme": "orange", "host": "none", "tone": "[playful]", "text": "Every *word* | tells the *pictures* | when to move.",
+     "show": [{"type": "stat", "value": "30", "label": "frames drawn every second"}, {"type": "quote", "text": "The words are the timeline", "at": "pictures"}]},
+    {"id": "cta", "theme": "light", "tone": "[warmly]", "acting": [[0, "both", "smiling", 3], ["comment", "thumb", "happy", -3]], "text": "Want to *try* it? | Comment *REEL!*",
+     "show": [{"type": "cta", "keyword": "REEL", "sub": "and I'll send you the file"}]}
+  ]
+}

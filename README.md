@@ -11,6 +11,8 @@ Everything made for the cartoon avatar: expressions, body poses, animation video
 | `03_body_poses_transparent/` | 10 upper-body poses with hands (transparent PNG, 2400×2200): idle, open palm, point up, thumbs up, point left, point right, shrug, wave, both hands open, fist. |
 | `04_videos/` | `preview_explainer_1080p.mp4` (demo over a placeholder slide), `character_transparent.webm` (transparent background, for CapCut / web / most editors), `face_only_talking_demo.mp4`. |
 | `05_source/` | Scripts to change expressions and make new animations. |
+| `06_reels/` | The first reel made with the character. |
+| `07_make_reel_skill/` | The full reel workflow for an agent: research, hooks, script, voice, footage and video. Start with its `SKILL.md`. `package.sh` packs it for sharing. |
 
 ## Expression names
 
