@@ -1,0 +1,17 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Bric;src:url(fonts/bricolage.woff2);font-weight:200 800}
+@font-face{font-family:Hand;src:url(fonts/caveat-brush.woff2)}
+@font-face{font-family:UI;src:url(fonts/inter-500.woff2)}
+*{box-sizing:border-box}html,body{margin:0;background:#000}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Bric}
+#root>*{position:absolute}
+.fill{left:0;top:0;width:1080px;height:1920px}
+.card{position:absolute}.card svg{display:block;position:absolute;left:0;top:0}
+.cap{position:absolute;left:0;width:1080px;display:flex;justify-content:center;gap:20px;font-weight:700;font-size:82px;line-height:118px;letter-spacing:-1px;white-space:pre}
+.cap .hl{border-radius:16px;padding:0 13px;margin:0 -4px}
+</style></head><body><div id="root">
+<div id="bg" class="fill"></div><div id="stage" class="fill"></div>
+<svg id="hostsvg" class="fill" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<div id="top" class="fill"></div></div>
+<svg id="defs" width="0" height="0" style="position:absolute"></svg>
+<script src="timeline.js"></script><script src="art.js"></script><script src="app.js"></script></body></html>
