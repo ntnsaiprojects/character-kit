@@ -1,0 +1,14 @@
+{
+  "_format": "text: caption groups split with |, *stars* get the highlight. tone: how the line is said (Eleven v4 audio tag, never on screen).",
+  "scenes": [
+    {"id": "hook",    "tone": "[intrigued, confident]", "host": 1, "text": "Nobody *filmed* this. | No camera, | and no AI | *video* model!"},
+    {"id": "code",    "tone": "", "host": 1, "text": "Every drop | is just *code,* | written by | Claude *Opus 5.6.*"},
+    {"id": "redwood", "tone": "[amazed]", "host": 0, "text": "It zoomed | from a *forest,* | all the way | down to | the *atoms* | in one needle."},
+    {"id": "slowmo",  "tone": "[playful]", "host": 1, "text": "It faked | *slow motion:* | a water balloon, | a *match,* | even *popcorn!*"},
+    {"id": "puzzle",  "tone": "[confident]", "host": 0, "text": "And it can use | a *mouse!* | Same puzzle, | *144* pieces. | The old Opus | *never* finished. | The new one did, | *five* out | of *five.*"},
+    {"id": "bridge",  "tone": "[impressed]", "host": 0, "text": "Then it built | the *Golden Gate* | in Blender, | just by | *clicking!*"},
+    {"id": "price",   "tone": "[excited]", "host": 1, "text": "The *price?* | Same as before! | And paid plans get | up to *double* | the usage, | until *January third.*"},
+    {"id": "twist",   "tone": "[mischievous]", "host": 1, "text": "Oh, | and *this* reel? | Opus 5.6 | *edited* it, too."},
+    {"id": "cta",     "tone": "[warmly]", "host": 1, "text": "Want to try? | Comment *CODE,* | and I'll send you | the *prompt!*"}
+  ]
+}

@@ -1,0 +1,13 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Bric;src:url(../shot_edit/fonts/bricolage.woff2);font-weight:200 800}
+@font-face{font-family:UI;src:url(../shot_edit/fonts/inter-500.woff2)}
+*{box-sizing:border-box}html,body{margin:0;background:#000}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Bric;font-weight:700}
+#root>*{position:absolute;left:0;top:0;width:1080px;height:1920px}
+#stage div,#stage img,#top div{position:absolute}
+.cap{left:0;width:1080px;display:flex;justify-content:center;align-items:center;gap:20px;font-weight:800;letter-spacing:-2px;white-space:pre}
+.cap span{display:inline-block}.cap .hl{border-radius:18px;padding:0 20px}
+.pill{border-radius:99px;padding:0 26px;white-space:nowrap}
+</style></head><body><div id="root"><div id="stage"></div><svg id="host" viewBox="0 0 1080 1920"></svg><div id="top"></div></div>
+<svg id="defs" width="0" height="0" style="position:absolute"></svg>
+<script src="timeline.js"></script><script src="source.js"></script><script src="app.js"></script></body></html>
