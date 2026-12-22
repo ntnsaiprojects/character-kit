@@ -3,5 +3,7 @@ __pycache__/
 dist/
 look.jpg
 reel.mp4
-voice*
+voice_raw.*
+voice.wav
+voice.words.json
 media/
