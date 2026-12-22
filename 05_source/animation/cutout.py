@@ -41,7 +41,7 @@ def head_layer(img):
     yy, xx = np.mgrid[0:H, 0:W]
     cx, cy, r = CIRCLE
     incircle = np.sqrt((xx - cx) ** 2 + (yy - cy) ** 2) < r - 12
-    region = ((yy < 1290) & incircle) | ((yy < 1405) & (xx >= 861) & (xx <= 1139))
+    region = ((yy < 1290) & incircle) | ((yy >= 1290) & (yy < 1405) & (xx >= 861) & (xx <= 1139))
     # feather the neck cut
     fe = np.clip((1405 - yy) / 12.0, 0, 1)
     al = alpha * region * np.where(yy > 1290, fe, 1)

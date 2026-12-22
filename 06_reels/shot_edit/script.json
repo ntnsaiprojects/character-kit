@@ -1,0 +1,18 @@
+{
+  "_format": "Each scene's text is split into caption groups with |. Words in *stars* get the highlight box. 'tone' directs the delivery (Eleven v3 audio tag, never shown on screen). 'orig' is the scene length (s) used until a voiceover sets the timing.",
+  "scenes": [
+    {"id": "hook",     "tone": "[excited]", "theme": "light",  "host": 1, "orig": 2.74, "text": "If AI video | is your *thing,* | you know | this one. | The shot looks | *perfect...*"},
+    {"id": "mistake",  "tone": "[disappointed]", "theme": "dark",   "host": 0, "orig": 1.86, "text": "except for | one *small* | *detail!*"},
+    {"id": "examples", "tone": "[frustrated]", "theme": "orange", "host": 2, "orig": 3.84, "text": "A *crooked* | logo! | Your shirt | changed *color!* | Or there's | a *stranger* | behind you?!"},
+    {"id": "regen",    "tone": "[exasperated]", "theme": "dark",   "host": 0, "orig": 3.97, "text": "So you hit | *regenerate,* | again | and *again,* | burn *credits,* | and hope | it works..."},
+    {"id": "launch",   "tone": "[excited]", "theme": "light",  "host": 2, "orig": 2.70, "text": "Well, now | there's a | *proper* fix, | and it's called | *Shot Edit!*"},
+    {"id": "cat",      "tone": "[impressed]", "theme": "orange", "host": 0, "orig": 3.67, "text": "It's a tool | from *LTX* | that reworks | any clip | you've *shot* | or *generated.*"},
+    {"id": "oneframe", "tone": "[confident]", "theme": "dark",   "host": 2, "orig": 4.17, "text": "You only touch | *one* frame! | Take the first | one, and fix it | in *any* | AI image | editor."},
+    {"id": "prompt",   "tone": "[cheerful]", "theme": "light",  "host": 0, "orig": 3.10, "text": "Hand it over | with your *clip* | and a | one-line | *prompt.*"},
+    {"id": "wipe",     "tone": "[amazed]", "theme": "dark",   "host": 2, "orig": 1.73, "text": "It carries | the fix across | the *whole* | video,"},
+    {"id": "motion",   "tone": "[confident]", "theme": "orange", "host": 0, "orig": 2.31, "text": "keeping your | *motion,* | camera | and *timing.*"},
+    {"id": "stage",    "tone": "[playful]", "theme": "light",  "host": 2, "orig": 2.63, "text": "Swap a | *prop!* | Recolor | an *outfit!*"},
+    {"id": "storm",    "tone": "[dramatically]", "theme": "orange", "host": 0, "orig": 2.00, "text": "Make a sunny | day a *stormy* | night!"},
+    {"id": "cta",      "tone": "[warmly]", "theme": "dark",   "host": 2, "orig": 2.75, "text": "Want to | *try* it? | Comment LTX!"}
+  ]
+}
