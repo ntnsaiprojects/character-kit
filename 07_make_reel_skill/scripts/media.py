@@ -15,7 +15,9 @@ def fetch(url, head=None):
     for wait in (10, 30, None):
         try: return urllib.request.urlopen(urllib.request.Request(url, headers={**UA, **(head or {})}), timeout=120)
         except urllib.error.HTTPError as e:
-            if e.code == 429 and wait: time.sleep(min(60, int(e.headers.get('Retry-After') or wait))); continue          # too many requests: wait, then try again
+            pause = int(e.headers.get('Retry-After') or wait or 0) if e.code == 429 else 0
+            if pause > 60: sys.exit(f'{urllib.parse.urlsplit(url).netloc} is limiting downloads from this address for {pause // 60} minutes. Use another source, or try later')
+            if pause and wait: time.sleep(pause); continue                                      # too many requests: wait, then try again
             sys.exit(f'{e.code} from {url}' + (': the Pexels key is missing or wrong' if e.code == 401 and 'pexels' in url else ''))
         except OSError as e: sys.exit(f'could not reach {urllib.parse.urlsplit(url).netloc}: {e}. If this environment limits the network, ask for that host to be allowed.')
 

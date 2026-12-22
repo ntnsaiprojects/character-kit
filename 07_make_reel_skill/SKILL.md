@@ -222,4 +222,5 @@ When they give feedback, change `reel.json` and rebuild. If the feedback would a
 | a clip freezes | it is shorter than its slot: lower `start`, set `speed` below 1, or add a second item |
 | ElevenLabs 401 | the key is missing, or lacks text-to-speech permission |
 | a page capture is bare text | the site's style files are blocked; allow that host or use another page |
+| `is limiting downloads` | Wikimedia limits shared cloud addresses. Use official clips or Pexels, or download the file on a normal computer and put it in `media/` with an entry in `sources.json` |
 | `could not reach ...` | that host is not allowed by the network settings; ask for it |
