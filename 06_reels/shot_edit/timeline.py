@@ -15,7 +15,6 @@ FPS = 30
 TALK = heads.TALK_MOUTHS
 heads.FACES.update({                       # extra faces this reel needs
     'c': ('normal', 'concerned', TALK), 'cb': ('blink', 'concerned', TALK),
-    'x': ('wide', 'raised', ['o', 'open', 'smile']),
 })
 D = POSES['idle']
 def hand(side, x, y, kind, ang, lift=8): return dict(w=(x, y), hand=kind, abs=ang, lift=lift, bend=0)
@@ -160,8 +159,6 @@ def host(script, dur):
         out[i] = dict(h=hid, a=re.sub(r'\s+', ' ', arms_svg(pose)),
                       b=f'translate(0,{4 * math.sin(2 * math.pi * t / 3.2):.1f}) rotate({.5 * math.sin(2 * math.pi * t / 5):.2f},1000,2200)',
                       r=f'translate(0,{nod:.1f}) rotate({ang:.2f},{PIVOT[0]},{PIVOT[1]})')
-    for face, mouth in [('n', 'smile'), ('h', 'laugh'), ('x', 'o'), ('n', 'smile_closed'), ('x', 'smile'), ('c', 'rest'), ('b', 'smile_closed')]:
-        p, hid = heads.head_path(face, mouth); used[hid] = os.path.relpath(p, HERE)
     return out, used
 
 

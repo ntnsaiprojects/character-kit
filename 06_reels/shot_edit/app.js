@@ -6,11 +6,8 @@ const TH = {
   orange: { bg: 'linear-gradient(#fbd163 0%,#fdb244 50%,#fd9024 100%)', tick: '#b9721d', dia: '#fff', ln: '#17130c', tx: '#1a1610', hb: '#1d1812', ht: '#fff', sh: 'rgba(120,60,0,.32)' },
 };
 // ------- shared defs: character parts, recolouring filters
-const table = (dark, hi) => [0, 1, 2].map(i => { const d = dark[i] / 255, l = hi[i] / 255; return [d * .25, d * .8, d, l, l, .52, .6, .7, .8, .9, 1].map(v => v.toFixed(3)).join(' '); });
-const shirt = (id, d, h) => { const [r, g, b] = table(d, h); return `<filter id="sh_${id}" color-interpolation-filters="sRGB" x="0" y="0" width="1" height="1"><feComponentTransfer><feFuncR type="table" tableValues="${r}"/><feFuncG type="table" tableValues="${g}"/><feFuncB type="table" tableValues="${b}"/></feComponentTransfer></filter>`; };
 $('defs').innerHTML = `<defs><g id="torso">${TL.torso}</g><g id="idle">${TL.idle}</g><image id="collar" href="../../05_source/animation/collar.png" x="770" y="1280" width="460" height="390"/>` +
   Object.entries(TL.heads).map(([k, p]) => `<image id="hd_${k}" href="${p}" x="560" y="330" width="890" height="1090"/>`).join('') +
-  shirt('cream', [226, 208, 178], [244, 232, 208]) + shirt('red', [158, 38, 40], [200, 70, 66]) + shirt('pink', [255, 62, 150], [255, 140, 196]) + shirt('blue', [44, 92, 170], [92, 142, 214]) +
   `<filter id="glow" x="-.2" y="-.2" width="1.4" height="1.4"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>`;
 const T = $('hostsvg');
 T.innerHTML = `<defs><linearGradient id="wall" x2="1"><stop offset="0" stop-color="#c9cdd6"/><stop offset=".5" stop-color="#dfe2e8"/><stop offset="1" stop-color="#bcc1cb"/></linearGradient><radialGradient id="kn"><stop offset="0" stop-color="#71798a"/><stop offset=".6" stop-color="#8c94a5"/><stop offset="1" stop-color="#c9cdd6" stop-opacity="0"/></radialGradient>
@@ -63,19 +60,19 @@ const wt = (sc, word, nth = 0) => { const l = sc.groups.flat().filter(w => w.w.r
 const S = {
   hook(sc) {
     const t = sc.t, w = 966, h = 606, a = sc.len * .36, b = wt(sc, 'the'), z = 1 + t * .025;
-    const c = t < a ? chr({ x: 540, y: 60, s: .56, head: 'n__smile', shirt: 'cream', beard: 1, tilt: sin(t * 3) * 2 }) : t < b ? chr({ x: 500, y: 52, s: .6, head: 'n__smile', shirt: 'red', tilt: -3 + sin(t * 2.4) * 2 }) : chr({ x: 480, y: 26, s: .66, head: 'x__o', shirt: 'red', tilt: 3 + sin(t * 9) * 1.4 });
+    const c = t < a ? chr({ x: 540, y: 60, s: .56, head: 'smile', shirt: 'cream', beard: 1, tilt: sin(t * 3) * 2 }) : t < b ? chr({ x: 500, y: 52, s: .6, head: 'smile', shirt: 'red', tilt: -3 + sin(t * 2.4) * 2 }) : chr({ x: 480, y: 26, s: .66, head: 'wow', shirt: 'red', tilt: 3 + sin(t * 9) * 1.4 });
     return title(sc, 'Stop Re-Rolling', 'Your AI Videos', 297, 360, 84, 118, 742, 134, (t - .3) / .55) + card(sc, 57, 540, w, h, G(`translate(${w / 2},${h / 2}) scale(${z}) translate(${-w / 2},${-h / 2})`, street(w, h, t) + c + warm(w, h)) + vig(w, h), { enter: 0 }) + caption(sc, 1224);
   },
   mistake(sc) {
     const t = sc.t, w = 966, h = 800, z = lerp(1, 1.3, eio((t - .15) / .8)), p = (t - .55) / .75, f = `translate(${w / 2},${h * .62}) scale(${z.toFixed(3)}) translate(${-w / 2},${-h * .62})`;
     const pen = G('translate(483,64) scale(.58) translate(-1000,-480)', (p > .85 ? path(PEN, '#ff2a2a', `opacity="${(.3 * cl((p - .85) * 5)).toFixed(2)}"`) : '') + draw(PEN, p, '#ff3030', 9) + nodes(PENPTS, p, '#ff3030', '#fff', 12));
-    return title(sc, 'Stop Re-Rolling', 'Your AI Videos', 297, 360, 84, 118, 742, 134, 1) + card(sc, 57, 562, w, h, G(f, street(w, h, t + 2) + chr({ x: 483, y: 64, s: .58, head: 'n__smile', shirt: 'cream', beard: 1 }) + warm(w, h) + pen) + vig(w, h)) + caption(sc, 1446);
+    return title(sc, 'Stop Re-Rolling', 'Your AI Videos', 297, 360, 84, 118, 742, 134, 1) + card(sc, 57, 562, w, h, G(f, street(w, h, t + 2) + chr({ x: 483, y: 64, s: .58, head: 'smile', shirt: 'cream', beard: 1 }) + warm(w, h) + pen) + vig(w, h)) + caption(sc, 1446);
   },
   examples(sc) {
     const t = sc.t, w = 966, h = 698, a = wt(sc, 'your') - .06, b = wt(sc, 'or') - .06; let inner;
     if (t < a) { const p = eio((t - .3) / .45), bx = [286, 380, 400, 210]; inner = jacketBack(w, h, t) + `<path d="M0,0H${w}V${h}H0Z M${bx[0]},${bx[1]}v${bx[3]}h${bx[2]}v${-bx[3]}Z" fill="#000" fill-rule="evenodd" opacity="${(.5 * p).toFixed(2)}"/>` + G(`translate(${bx[0] + bx[2] / 2},${bx[1] + bx[3] / 2}) scale(${lerp(1.35, 1, p).toFixed(3)})`, `<rect x="${-bx[2] / 2}" y="${-bx[3] / 2}" width="${bx[2]}" height="${bx[3]}" rx="14" fill="none" stroke="#fff" stroke-width="7" opacity="${p.toFixed(2)}"/>` + (p > .6 ? nodes([[-200, -105], [200, -105], [200, 105], [-200, 105]], 1, '#fff', '#fff', 7) : '')); }
-    else if (t < b) { const u = t - a, sw = wt(sc, 'color') - a, pink = u > sw; const body = 'M812,1376 L553,1478 C470,1500 440,1600 440,1700 L432,2300 L1568,2300 L1560,1700 C1560,1600 1530,1500 1447,1476 L1190,1366 C1130,1500 880,1500 812,1376Z';
-      inner = `<defs>${grad('exB', [[0, '#4d5a78'], [1, '#232b41']])}</defs>` + rect(0, 0, w, h, 'url(#exB)') + [0, 1, 2, 3, 4, 5, 6, 7].map(i => rect(40 + i * 118, 0, 62, 470 - Math.abs(i - 3.5) * 40, '#5f6e90', 30, 'opacity=".55"')).join('') + chr({ x: 483, y: 26, s: .52, head: pink ? 'x__o' : 'n__smile', shirt: pink ? 'pink' : '', tilt: sin(u * 3) * 2 }) + G('translate(483,26) scale(.52) translate(-1000,-480)', draw(body, u / Math.max(sw, .3) * 1.02, '#fff', 11) + nodes([[812, 1376], [553, 1478], [440, 1700], [1560, 1700], [1447, 1476], [1190, 1366]], u / Math.max(sw, .3), '#3b8cff', '#fff', 14)); }
+    else if (t < b) { const u = t - a, sw = wt(sc, 'color') - a, pink = u > sw; const body = SHIRTPATH;
+      inner = `<defs>${grad('exB', [[0, '#4d5a78'], [1, '#232b41']])}</defs>` + rect(0, 0, w, h, 'url(#exB)') + [0, 1, 2, 3, 4, 5, 6, 7].map(i => rect(40 + i * 118, 0, 62, 470 - Math.abs(i - 3.5) * 40, '#5f6e90', 30, 'opacity=".55"')).join('') + chr({ x: 483, y: 26, s: .52, head: pink ? 'wow' : 'smile', shirt: pink ? 'pink' : 'black', tilt: sin(u * 3) * 2 }) + G('translate(483,26) scale(.52) translate(-1000,-480)', draw(body, u / Math.max(sw, .3) * 1.02, '#fff', 11) + nodes([[896, 1412], [560, 1560], [476, 1900], [1524, 1900], [1440, 1560], [1104, 1412]], u / Math.max(sw, .3), '#3b8cff', '#fff', 14)); }
     else { const u = t - b, z = 1 + eio(u / 1.1) * .12; inner = G(`translate(${w * .7},${h * .6}) scale(${z.toFixed(3)}) translate(${-w * .7},${-h * .6})`, pier(w, h, u + 1)); }
     return card(sc, 57, 262, w, h, inner + vig(w, h)) + caption(sc, 1062);
   },
@@ -93,7 +90,7 @@ const S = {
     const t = sc.t, w = 966, h = 698, p = eio((t - wt(sc, 'proper')) / .5), z = lerp(1, 1.42, p);
     const page = rect(0, 58, w, h, '#0b0c12') + G(`translate(48,${lerp(230, 250, p)}) scale(${z.toFixed(3)}) translate(-48,-230)`, `<text x="48" y="230" font-family="UI" font-size="60" fill="#fff" letter-spacing="-2">Fix one frame.</text><text x="48" y="300" font-family="UI" font-size="60" fill="#fff" letter-spacing="-2">Fix the shot.</text>`) +
       `<g opacity="${lerp(1, .18, p).toFixed(2)}"><text x="48" y="112" font-family="Bric" font-weight="800" font-size="34" fill="#fff">Shot Edit</text>` + [0, 1, 2, 3].map(i => rect(330 + i * 110, 94, 76, 12, '#4a4e5e', 6)).join('') + rect(806, 80, 120, 40, '#fff', 8) + rect(48, 470, 150, 56, '#fff', 8) + rect(48, 372, 330, 10, '#4a4e5e', 5) + rect(48, 396, 280, 10, '#4a4e5e', 5) + rect(48, 420, 310, 10, '#4a4e5e', 5) + [0, 1, 2, 3, 4].map(i => rect(48 + i * 184, 620, 130, 14, '#2f3342', 7)).join('') +
-      `<svg x="520" y="190" width="400" height="300" viewBox="0 0 640 480"><rect width="640" height="480" fill="#222"/>${street(640, 480, t)}${chr({ x: 320, y: 50, s: .46, head: 'h__laugh', shirt: 'red', tilt: sin(t * 5) * 2 })}</svg></g>` +
+      `<svg x="520" y="190" width="400" height="300" viewBox="0 0 640 480"><rect width="640" height="480" fill="#222"/>${street(640, 480, t)}${chr({ x: 320, y: 50, s: .46, head: 'laugh', shirt: 'red', tilt: sin(t * 5) * 2 })}</svg></g>` +
       (p > 0 ? `<rect x="26" y="150" width="${n1(lerp(300, 640, p))}" height="${n1(lerp(120, 240, p))}" rx="10" fill="none" stroke="#fff" stroke-width="3" opacity="${(p * .9).toFixed(2)}" stroke-dasharray="4 10"/>` : '');
     const bar = rect(0, 0, w, 58, '#eceef2') + circ(30, 29, 9, '#ff5f57') + circ(58, 29, 9, '#febc2e') + circ(86, 29, 9, '#28c840') + rect(118, 12, w - 146, 34, '#fff', 17) + `<text x="140" y="37" font-family="UI" font-size="23" fill="#333">LTX · Shot Edit</text>`;
     return card(sc, 57, 262, w, h, page + bar) + caption(sc, 1062);

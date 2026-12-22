@@ -21,12 +21,32 @@ function knee(hx, hy, fx, fy, a, b, dir) {
 }
 const OL = '#2b1a14';
 
-// ---------------------------------------------------------------- the kit character as an on-screen subject
-function chr({ x, y, s, head = 'n__smile', shirt = '', beard = 0, tilt = 0, extra = '' }) {
-  return G(`translate(${n1(x)},${n1(y)}) scale(${s}) translate(-1000,-480)`,
-    `<g ${shirt ? `filter="url(#sh_${shirt})"` : ''}><use href="#torso"/><use href="#collar"/><use href="#idle"/></g>${extra}` +
-    G(`rotate(${tilt.toFixed(2)},1000,1395)`, `<use href="#hd_${head}"/>` + (beard ? BEARD : '')));
+// ---------------------------------------------------------------- the woman who appears in the clips (the kit character is only ever the presenter)
+// Drawn in the kit's coordinate space: hair top y=480, chin y=1345, centre x=1000.
+const HAIR = '#a9582c', HAIRD = '#7d3a1b', HAIRL = '#cf7f45', SK = '#f8d2b2', SKD = '#e9b18d';
+const OUTFIT = { cream: ['#efe3cb', '#d8c7a6'], red: ['#a8322f', '#7f211f'], black: ['#2b2c33', '#1b1c22'], pink: ['#ff4f9f', '#d92f7c'], mustard: ['#e2a63d', '#b98125'] };
+const SHIRTPATH = 'M896,1412 C820,1452 640,1482 560,1560 C500,1622 480,1760 470,2300 L1530,2300 C1520,1760 1500,1622 1440,1560 C1360,1482 1180,1452 1104,1412 C1076,1500 924,1500 896,1412Z';
+function wHead(ex = 'smile') {
+  const S = `stroke="${OL}" stroke-width="9" stroke-linejoin="round"`, shut = ex === 'blink' || ex === 'laugh', wide = ex === 'wow';
+  const eye = (x, m) => shut ? line(`M${x - 46},${ex === 'laugh' ? 996 : 984} q46,${ex === 'laugh' ? -38 : 26} 92,0`, OL, 12) :
+    path(`M${x - 52},992 Q${x},${wide ? 922 : 938} ${x + 52},992 Q${x},${wide ? 1034 : 1022} ${x - 52},992Z`, '#fff') + circ(x, 982, wide ? 23 : 25, '#5d8a5a') + circ(x, 982, 12, '#1c1512') + circ(x - 8, 973, 6, '#fff') + line(`M${x - 54},992 Q${x},${wide ? 918 : 934} ${x + 54},992`, OL, 11) + line(`M${x + m * 52},988 l${m * 20},-16 M${x + m * 38},968 l${m * 15},-19`, OL, 7);
+  const mouth = ex === 'wow' ? ell(1000, 1180, 46, 58, '#c4453f', `stroke="${OL}" stroke-width="5"`) + ell(1000, 1184, 30, 42, '#4a1517') + ell(1000, 1206, 20, 16, '#e0776f') :
+    ex === 'smile' || ex === 'laugh' ? path(`M908,1142 Q1000,1166 1092,1142 Q${ex === 'laugh' ? '1070,1262 1000,1262 Q930,1262' : '1060,1232 1000,1232 Q940,1232'} 908,1142Z`, '#c4453f', `stroke="${OL}" stroke-width="5" stroke-linejoin="round"`) + path('M926,1155 Q1000,1174 1074,1155 Q1050,1206 1000,1206 Q950,1206 926,1155Z', '#fff') :
+      path('M920,1158 Q960,1134 1000,1148 Q1040,1134 1080,1158 Q1040,1206 1000,1206 Q960,1206 920,1158Z', '#c4453f') + line('M916,1156 Q1000,1184 1084,1156', '#7a2320', 6);
+  const by = wide ? 872 : 900;
+  return path('M890,1235 L888,1420 C930,1500 1070,1500 1112,1420 L1110,1235Z', SK, S) + path('M892,1300 C950,1372 1050,1372 1108,1300 L1109,1345 C1050,1400 950,1400 891,1345Z', SKD) +
+    path('M800,900 C790,1040 812,1180 872,1262 C922,1325 962,1345 1000,1345 C1038,1345 1078,1325 1128,1262 C1188,1180 1210,1040 1200,900 C1195,700 1100,640 1000,640 C900,640 805,700 800,900Z', SK, S) +
+    ell(862, 1098, 46, 30, '#f0907a', 'opacity=".4"') + ell(1138, 1098, 46, 30, '#f0907a', 'opacity=".4"') + eye(905, -1) + eye(1095, 1) +
+    line(`M846,${by + 12} Q900,${by - 26} 960,${by + 4}`, HAIRD, 15) + line(`M1154,${by + 12} Q1100,${by - 26} 1040,${by + 4}`, HAIRD, 15) + line('M1006,1020 q22,54 -4,68 q-16,4 -26,-4', SKD, 8) + mouth;
 }
+const W_BACK = path('M1010,482 C800,470 690,630 688,860 C686,1040 640,1180 676,1330 C720,1420 800,1398 830,1330 L1170,1330 C1204,1402 1290,1412 1326,1316 C1356,1180 1314,1040 1314,860 C1310,630 1220,488 1010,482Z', HAIR, `stroke="${OL}" stroke-width="9"`) + line('M720,1330 C690,1200 730,1080 726,900 M1290,1310 C1310,1190 1274,1080 1276,900 M770,1350 C752,1260 770,1180 768,1090 M1240,1350 C1252,1260 1230,1180 1232,1090', HAIRD, 9);
+const W_FRONT = path('M1080,520 C950,486 790,580 764,800 C748,910 764,1010 790,1080 C798,960 826,860 900,792 C980,742 1054,690 1082,620 C1104,706 1178,764 1206,882 C1224,960 1214,1030 1212,1080 C1256,990 1268,860 1236,740 C1206,610 1150,540 1080,520Z', HAIR, `stroke="${OL}" stroke-width="8" stroke-linejoin="round"`) + line('M1050,560 C930,570 830,660 800,830 M1066,590 C980,640 880,690 836,800 M1100,580 C1170,640 1214,740 1226,860', HAIRL, 9) + line('M800,1070 C780,1130 800,1180 776,1230 M1206,1070 C1230,1130 1206,1190 1236,1240', HAIR, 13);
+function chr({ x, y, s, head = 'smile', shirt = 'cream', beard = 0, tilt = 0 }) {
+  const [c, d] = OUTFIT[shirt], T = in_ => G(`rotate(${tilt.toFixed(2)},1000,1395)`, in_);
+  return G(`translate(${n1(x)},${n1(y)}) scale(${s}) translate(-1000,-480)`, T(W_BACK) + path('M880,1380 L1120,1380 L1130,1500 L870,1500Z', SK) + T(wHead(head)) + path(SHIRTPATH, c, `stroke="${OL}" stroke-width="9" stroke-linejoin="round"`) +
+    line('M884,1428 C920,1528 1080,1528 1116,1428', d, 12) + line('M640,1640 C660,1760 640,1900 650,2200 M1360,1640 C1340,1760 1360,1900 1350,2200 M760,1560 C800,1640 860,1680 900,1690 M1240,1560 C1200,1640 1150,1680 1110,1690', d, 11) + T(W_FRONT + (beard ? BEARD : '')));
+}
+const small = (x, y, s, ex) => G(`translate(${x},${y}) scale(${s}) translate(-1000,-480)`, W_BACK + wHead(ex) + W_FRONT);
 const BEARD = (() => {
   const out = 'M790,1075 C776,1110 778,1150 792,1190 C770,1230 800,1290 812,1330 C806,1390 860,1420 880,1470 C900,1530 960,1520 985,1575 C1000,1600 1012,1600 1024,1572 C1050,1520 1100,1530 1122,1468 C1145,1420 1196,1388 1190,1330 C1205,1285 1232,1230 1210,1190 C1224,1150 1226,1110 1212,1075 C1200,1098 1180,1096 1150,1092 C1110,1085 1060,1070 1000,1092 C940,1070 890,1085 850,1092 C822,1096 802,1098 790,1075 Z';
   const hole = 'M905,1160 C940,1120 1060,1120 1095,1160 C1070,1215 930,1215 905,1160 Z';
@@ -59,7 +79,7 @@ function jacketBack(w, h, t) {
   return `<defs>${grad('jbB', [[0, '#8fa3b5'], [1, '#c4ccd2']])}${grad('jbJ', [[0, '#c79a5b'], [1, '#946a35']])}</defs>` + rect(0, 0, w, h, 'url(#jbB)') +
     rect(w * .06, 0, 60, h, '#75889a') + rect(w * .86, 0, 44, h, '#75889a') + rect(0, h * .42, w, 16, '#75889a') +
     G(`translate(${n1(cx)},${n1(sin(t * 2) * 4)})`,
-      ell(0, 20, 120, 150, '#3a2418', `stroke="${OL}" stroke-width="7"`) + [-80, -40, 0, 40, 80].map(i => line(`M${i},-60 q${i * .2},80 ${i * .1},170`, '#55372a', 7)).join('') +
+      ell(0, 20, 120, 150, '#b9b4ab', `stroke="${OL}" stroke-width="7"`) + [-80, -40, 0, 40, 80].map(i => line(`M${i},-60 q${i * .2},80 ${i * .1},170`, '#8f8a82', 7)).join('') +
       path('M-95,130 C-60,170 60,170 95,130 L120,200 L-120,200Z', '#8a622f', `stroke="${OL}" stroke-width="7"`) +
       path(`M-110,176 C-240,200 -360,235 -390,330 L-430,${h + 20} L430,${h + 20} L390,330 C360,235 240,200 110,176 C60,205 -60,205 -110,176Z`, 'url(#jbJ)', `stroke="${OL}" stroke-width="8"`) +
       line(`M-330,300 C-290,420 -290,560 -300,${h}`, '#7d5828', 7) + line(`M330,300 C290,420 290,560 300,${h}`, '#7d5828', 7) + line('M-300,268 C-100,310 100,310 300,268', '#7d5828', 6) +
@@ -75,7 +95,7 @@ function photographer(x, y, s, t, fill) {
     line('M-50,72 L-62,34 L-22,6', c, 26) + line('M50,72 L58,30 L20,6', c, 26) + ell(0, -8, 30, 36, fill || '#d9a07a', o) + path('M-32,-16 C-34,-58 34,-58 32,-16Z', fill || '#2a2430', o) +
     rect(-31, -14, 62, 34, fill || '#0b0b12', 6) + circ(0, 3, 15, fill || '#33364a') + (fill ? '' : circ(-4, -1, 5, '#8fa6d8')));
 }
-function pier(w, h, t, { man = 1, manFill = '', who = 1, s = null, head = 'n__smile_closed' } = {}) {
+function pier(w, h, t, { man = 1, manFill = '', who = 1, s = null, head = 'soft' } = {}) {
   const hz = h * .5, k = s || h / 1130;
   let wv = '';
   for (let i = 0; i < 16; i++) { const y = hz + 10 + i * i * 1.5 * h / 400, a = (i * 97) % 100 / 100; wv += line(`M${n1(w * (a * .5) + sin(t * 1.2 + i) * 14)},${n1(y)} q${30 + i * 4},-${3 + i * .4} ${60 + i * 9},0`, i % 2 ? '#ffd9a0' : '#7f8ba0', 2 + i * .25, 'opacity=".55"'); }
@@ -87,7 +107,7 @@ function pier(w, h, t, { man = 1, manFill = '', who = 1, s = null, head = 'n__sm
     path(`M${w * .7},${hz + 20} L${w * .82},${hz + 20} L${w * 1.2},${h} L${w * .56},${h}Z`, 'url(#pD)') +
     [0, 1, 2, 3, 4, 5].map(i => { const u = i / 5, y = lerp(hz + 30, h, u * u); return line(`M${n1(lerp(w * .7, w * .56, u * u))},${n1(y)} L${n1(w * 1.1)},${n1(y)}`, '#4a2f22', 1.5 + u * 2); }).join('') + rail +
     line(`M${w * .7},${hz + 4} Q${w * .84},${hz + 10} ${w * 1.02},${h * .6}`, '#33272a', 9) +
-    (man ? photographer(w * .735, h * .43, h / 610, t, manFill) : '') + (who ? chr({ x: w * .4 + sin(t) * 5, y: h * .1 + sin(t * 1.9) * 2, s: k, head: (t % 2.3) > 2.18 ? 'b__smile_closed' : head, shirt: 'cream', tilt: sin(t * 1.1) * 1.8 }) : '') + warm(w, h, .16) + vig(w, h, .3);
+    (man ? photographer(w * .735, h * .43, h / 610, t, manFill) : '') + (who ? chr({ x: w * .4 + sin(t) * 5, y: h * .1 + sin(t * 1.9) * 2, s: k, head: (t % 2.3) > 2.18 ? 'blink' : head, shirt: 'cream', tilt: sin(t * 1.1) * 1.8 }) : '') + warm(w, h, .16) + vig(w, h, .3);
 }
 // hand-traced selection around the photographer, in his own coordinates
 const MANPATH = 'M0,-66 C40,-62 46,-20 72,20 C78,50 66,70 72,110 L80,225 L54,232 L56,342 L-54,342 L-54,232 L-80,225 L-72,110 C-66,70 -78,50 -72,20 C-46,-20 -40,-62 0,-66Z';
@@ -106,7 +126,7 @@ function bike(w, h, t) {
   const leg = (ph, c) => { const px = 20 + 34 * cos(a * .6 + ph), py = 8 + 34 * sin(a * .6 + ph), [kx, ky] = knee(-52, -196, px, py - 12, 112, 112, -1); return line(`M-52,-196 L${n1(kx)},${n1(ky)} L${n1(px)},${n1(py - 14)}`, c, 42) + path(`M${n1(px - 22)},${n1(py - 16)} h34 q22,4 24,20 h-60Z`, '#f3f3f3', `stroke="${OL}" stroke-width="4"`); };
   s += G(`translate(${n1(w * .44)},${n1(h * .85 + sin(t * 9) * 2)}) scale(.93)`, leg(PI, '#25407a') + wheel(-150) + wheel(175) + line('M-150,0 L-60,-130 L110,-140 L20,8 L-150,0 M-60,-130 L20,8 M110,-140 L175,0 M104,-172 L110,-140', '#e2483d', 13) + line('M104,-172 l34,-14', '#222831', 12) + rect(-92, -150, 62, 18, '#222831', 9) +
     leg(0, '#3158a8') + path('M-88,-190 C-90,-270 -60,-330 -16,-346 C20,-346 34,-318 26,-290 L-14,-186Z', '#f6f1e6', `stroke="${OL}" stroke-width="6"`) + line('M4,-300 L64,-236 L132,-190', '#f6f1e6', 34) + circ(134, -190, 17, '#f5c49e', `stroke="${OL}" stroke-width="4"`) +
-    G('translate(6,-500) scale(.215) translate(-1000,-480)', '<use href="#hd_n__smile"/>'));
+    small(6, -500, .205, 'smile'));
   return s + vig(w, h, .25);
 }
 function city(w, h, t) {
@@ -121,7 +141,7 @@ function city(w, h, t) {
   const a = t * 6, leg = (ph, c) => { const fx = 62 * cos(a + ph), fy = -8 - Math.max(0, sin(a + ph)) * 30, [kx, ky] = knee(0, -190, fx, fy, 98, 98, -1); return line(`M0,-190 L${n1(kx)},${n1(ky)} L${n1(fx)},${n1(fy)}`, c, 40) + path(`M${n1(fx - 20)},${n1(fy - 10)} h32 q24,6 26,22 h-58Z`, '#2a1f1b'); };
   s += G(`translate(${n1(w * .5)},${n1(h * .95 + Math.abs(sin(a)) * -8)})`, line(`M0,-330 L${n1(-50 * cos(a))},-220`, '#c58a2c', 34) + leg(PI, '#2c3550') + leg(0, '#3a4668') +
     path('M-58,-350 C-40,-372 40,-372 58,-350 L78,-130 C30,-112 -30,-112 -78,-130Z', '#e2a63d', `stroke="${OL}" stroke-width="6"`) + line('M4,-350 L2,-128', '#a87520', 5) + line(`M0,-325 L${n1(50 * cos(a))},-215`, '#efb650', 32) + circ(50 * cos(a), -205, 16, '#f5c49e') +
-    G('translate(0,-566) scale(.255) translate(-1000,-480)', '<use href="#hd_n__smile_closed"/>'));
+    small(0, -566, .24, 'soft'));
   return s + vig(w, h, .25);
 }
 function house(w, h, t) {
@@ -137,7 +157,7 @@ function car(w, h, t) {
   s += rect(0, h * .66, w, h * .34, '#33304a'); for (let i = 0; i < 8; i++) s += rect(((i * 200 - t * 900) % 1600 + 1600) % 1600 - 250, h * .88, 110, 12, '#ffe0a3', 4);
   const wh = x => circ(x, 0, 52, '#15151f') + circ(x, 0, 28, '#cfd3dc') + [0, 1, 2, 3, 4].map(i => line(`M${x},0 L${n1(x + 26 * cos(t * 14 + i * 1.257))},${n1(26 * sin(t * 14 + i * 1.257))}`, '#6b7080', 5)).join('');
   return s + G(`translate(${n1(w * .48 + sin(t) * 16)},${n1(h * .82 + sin(t * 11) * 1.5)})`, ell(0, 52, 330, 16, '#000', 'opacity=".35"') + path('M-320,10 C-330,-60 -280,-84 -190,-92 C-130,-170 -40,-186 40,-180 C120,-172 160,-120 190,-90 C280,-82 330,-60 326,10Z', '#e8463c', `stroke="${OL}" stroke-width="7"`) +
-    path('M-160,-94 C-116,-150 -60,-160 -16,-160 L-16,-94Z', '#cfe6f0') + path('M6,-160 C80,-160 120,-126 148,-94 L6,-94Z', '#cfe6f0') + G('translate(52,-196) scale(.12) translate(-1000,-480)', '<use href="#hd_n__smile"/>') + rect(6, -94, 150, 12, '#e8463c') + line('M-300,-30 H310', '#a92a25', 6) + path('M290,-58 l34,8 l0,22 l-40,-4Z', '#fff1b8') + wh(-195) + wh(200)) + vig(w, h, .3);
+    path('M-160,-94 C-116,-150 -60,-160 -16,-160 L-16,-94Z', '#cfe6f0') + path('M6,-160 C80,-160 120,-126 148,-94 L6,-94Z', '#cfe6f0') + small(52, -190, .098, 'smile') + rect(6, -94, 150, 12, '#e8463c') + line('M-300,-30 H310', '#a92a25', 6) + path('M290,-58 l34,8 l0,22 l-40,-4Z', '#fff1b8') + wh(-195) + wh(200)) + vig(w, h, .3);
 }
 
 // ---------------------------------------------------------------- walking cat
@@ -226,7 +246,7 @@ function lake(w, h, t, storm) {
   const coat = storm ? '#e0b32c' : '#6f8250', cd = storm ? '#a37c14' : '#4d5c36';
   s += rect(w * .24, h * .9, w * .42, 34, '#6b4a33', 6) + G(`translate(${w * .45},${h})`, line('M-190,-10 L-150,-190 M190,-10 L150,-190', '#3a4250', 16) + rect(-168, -210, 336, 170, storm ? '#1f3a55' : '#2f6d9e', 20, `stroke="${OL}" stroke-width="7"`) +
     path('M-150,-120 C-170,-300 -110,-370 -50,-384 L50,-384 C110,-370 170,-300 150,-120Z', coat, `stroke="${OL}" stroke-width="8"`) + line('M0,-376 V-130', cd, 7) + line('M118,-320 C170,-270 180,-240 172,-214 L160,-370', coat, 46) + circ(160, -384, 25, '#f5c49e', `stroke="${OL}" stroke-width="6"`) +
-    ell(0, -430, 74, 78, '#3a2418', `stroke="${OL}" stroke-width="7"`) + [-44, -16, 14, 42].map(x => line(`M${x},-420 q4,26 -2,50`, '#5a3a2a', 7)).join('') + ell(0, -462, 142, 32, storm ? '#c99a1f' : '#d9bd7a', `stroke="${OL}" stroke-width="7"`) + path('M-76,-470 C-74,-560 74,-560 76,-470Z', storm ? '#e0b32c' : '#ecd394', `stroke="${OL}" stroke-width="7"`) + path('M-77,-478 C-40,-462 40,-462 77,-478 L76,-498 C40,-482 -40,-482 -76,-498Z', '#8a3b2c'));
+    ell(0, -430, 74, 78, '#c9c5bd', `stroke="${OL}" stroke-width="7"`) + [-44, -16, 14, 42].map(x => line(`M${x},-420 q4,26 -2,50`, '#9a958c', 7)).join('') + ell(0, -462, 142, 32, storm ? '#c99a1f' : '#d9bd7a', `stroke="${OL}" stroke-width="7"`) + path('M-76,-470 C-74,-560 74,-560 76,-470Z', storm ? '#e0b32c' : '#ecd394', `stroke="${OL}" stroke-width="7"`) + path('M-77,-478 C-40,-462 40,-462 77,-478 L76,-498 C40,-482 -40,-482 -76,-498Z', '#8a3b2c'));
   if (storm) { s += rect(0, 0, w, h, '#0a1226', 0, `opacity="${flash ? 0 : .34}"`); for (let i = 0; i < 70; i++) { const u = (t * 1.9 + i * .0143 * 7) % 1, x = (i * 149) % (w + 200) - u * 90; s += line(`M${n1(x)},${n1(u * (h + 120) - 80 + (i * 53) % 90)} l-14,62`, '#c4dcf5', 3.5, 'opacity=".6"'); } if (flash) s += rect(0, 0, w, h, '#fff', 0, 'opacity=".22"'); }
   return s + vig(w, h, .3);
 }
