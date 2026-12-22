@@ -169,7 +169,10 @@ function drawHost(sc, f) {
   if (hprev !== h.h) { if (hprev) $('hh_' + hprev).style.display = 'none'; $('hh_' + h.h).style.display = ''; hprev = h.h; }
   $('hmic').innerHTML = G(`translate(540,${n1(1915 + dy * .5)})`, ell(0, 0, 74, 88, '#0c0d11') + ell(-20, -34, 26, 20, '#2b2e37', 'opacity=".8"') + [-2, -1, 0, 1, 2].map(i => line(`M${i * 26 - 10},-${70 - Math.abs(i) * 16} l10,20`, '#23262e', 3)).join(''));
 }
+// presenter-only mode: just the character on a transparent 1080x1000 canvas, for use in a video editor
+if (TL.presenter) { for (const i of ['bg', 'stage', 'top', 'hcard']) $(i).style.display = 'none'; document.body.style.background = document.documentElement.style.background = 'transparent'; T.querySelector('[clip-path]').removeAttribute('clip-path'); }
 window.seek = f => {
+  if (TL.presenter) return drawHost({ host: 2, theme: 'light', t: 9, s: 0 }, f), $('hpos').setAttribute('transform', 'translate(540,50) scale(.74) translate(-1000,-480)'), $('hmic').innerHTML = '';
   const now = f / TL.fps, sc = Object.assign({}, TL.scenes.find(s => now >= s.s - 1e-6 && now < s.e - 1e-6) || TL.scenes[TL.scenes.length - 1]);
   sc.now = now; sc.t = now - sc.s; sc.len = sc.e - sc.s;
   $('bg').style.background = TH[sc.theme].bg; $('bg').innerHTML = rails(now, sc.theme);

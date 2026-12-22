@@ -19,7 +19,7 @@ def coin(): t = tt(.32); return (np.sin(2 * np.pi * 310 * t) + .5 * np.sin(2 * n
 def rain(d): t = tt(d); return noise(d, 1200, 8000) * np.minimum(np.minimum(t * 5, (d - t) * 5), 1)
 
 sc = {s['id']: s for s in tl['scenes']}; ev = tl['ev']
-word = lambda sid, w, k=0: [x['s'] for g in sc[sid]['groups'] for x in g if x['w'].strip(',.?').lower() == w][k]
+word = lambda sid, w, k=0: [x['s'] for g in sc[sid]['groups'] for x in g if x['w'].strip(',.?!').lower() == w][k]
 for s in tl['scenes'][1:]: add(s['s'] - .14, whoosh(), .20)
 for c in ev['clicks']: add(c, click(), .5); add(c + .05, coin(), .16)
 add(ev['send'], click(), .5); add(ev['send'] + .06, whoosh(), .14)
